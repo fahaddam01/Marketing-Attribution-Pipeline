@@ -1,0 +1,22 @@
+name: dbt CI
+
+on:
+  pull_request:
+    paths:
+      - 'dbt_project/**'
+
+jobs:
+  dbt-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install dbt-bigquery==1.7.8
+      - name: dbt compile
+        working-directory: dbt_project
+        run: dbt compile
+      - name: dbt test
+        working-directory: dbt_project
+        run: dbt test
